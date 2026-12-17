@@ -1,0 +1,45 @@
+name: taskflow-submission
+services:
+  frontend:
+    build: ./frontend
+    image: ${REGISTRY:-localhost:5000}/taskflow-submission-frontend:1.0.0
+    ports: ["${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+    networks: [app-net]
+  backend:
+    build: ./backend
+    image: ${REGISTRY:-localhost:5000}/taskflow-submission-backend:1.0.0
+    env_file: .env
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+    networks: [app-net]
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [app-net]
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [app-net]
+networks:
+  app-net: {driver: bridge}
+volumes:
+  pgdata: {}

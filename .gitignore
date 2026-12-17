@@ -7,3 +7,9 @@ dist/
 crash.log
 report.json
 junit.xml
+
+.tools/
+.venv/
+*.tfplan
+.kubeconfig
+.lab-ssh/
