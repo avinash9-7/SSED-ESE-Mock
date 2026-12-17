@@ -26,5 +26,5 @@ multipass exec "$vm" -- mkdir -p submission/backend/db
 multipass transfer docker-compose.yml .env "$vm":submission/
 multipass transfer backend/db/init.sql "$vm":submission/backend/db/
 multipass exec "$vm" -- bash -ec 'cd submission; export REGISTRY="$1:5000" WEB_BIND=0.0.0.0 WEB_PORT=80; docker compose pull; docker compose up -d --no-build; docker compose ps' -- "$host_ip"
-sed -i -E "s@^VM_PUBLIC_IP=.*@VM_PUBLIC_IP=\"$vm_ip\"@; s@^VM_SSH_KEY=.*@VM_SSH_KEY=\"\.lab-ssh/id\"@" verify.env
+sed -i -E "s@^VM_PUBLIC_IP=.*@VM_PUBLIC_IP=\"$vm_ip\"@; s@^VM_SSH_KEY=.*@VM_SSH_KEY=\"\$PWD/.lab-ssh/id\"@" verify.env
 curl --retry 15 --retry-all-errors -fsS "http://$vm_ip/health"

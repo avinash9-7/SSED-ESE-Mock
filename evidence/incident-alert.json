@@ -1,0 +1,1 @@
+{"status":"success","data":{"alerts":[{"labels":{"alertname":"TaskFlowBackendDown","instance":"backend:3000","job":"taskflow","severity":"critical"},"annotations":{"summary":"Prometheus cannot scrape the TaskFlow backend"},"state":"firing","activeAt":"2026-12-17T20:52:37.273721788Z","value":"0e+00"}]}}

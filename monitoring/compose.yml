@@ -9,7 +9,7 @@ services:
     networks: [app-net]
   grafana:
     image: grafana/grafana:11.6.0
-    ports: ["127.0.0.1:3000:3000"]
+    ports: ["127.0.0.1:3002:3000"]
     volumes:
       - ./monitoring/provisioning:/etc/grafana/provisioning:ro
       - ./monitoring/dashboards:/var/lib/taskflow-dashboards:ro

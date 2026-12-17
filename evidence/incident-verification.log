@@ -1,0 +1,19 @@
+[INFO]  Starting TaskFlow (SSED-ESE-Mock) Verification Framework v2.3.0-localhost (run=ssed-verify-20261218-022253)
+[INFO]  Suites=lab6 | Destructive=false | Strict=true | Timeout=90s
+
+======================================================================
+  SUITE 6: Lab 6 — Observability, Alerting & Dashboards
+======================================================================
+  [PASS] TC6.1  ( 3/ 3 pts |  1044ms) Prometheus healthy & scraping >=2 UP targets
+  [PASS] TC6.2  ( 3/ 3 pts |   225ms) PromQL queries return active app/host telemetry vectors
+  [PASS] TC6.3  ( 4/ 4 pts |   225ms) Prometheus alert rules cover latency & downtime/error rates
+  [PASS] TC6.4  ( 3/ 3 pts |   225ms) Grafana healthy with verified Prometheus datasource
+  [PASS] TC6.5  ( 4/ 4 pts |  1050ms) Grafana custom dashboard has >=4 panels with live PromQL
+
+======================================================================
+  FINAL VERIFICATION SCORECARD (ssed-verify-20261218-022253)
+======================================================================
+  Passed : 5   |   Failed : 0   |   Skipped : 0
+  Score  : 17 / 17 points (100%)
+======================================================================
+[INFO]  JSON report written to: evidence/incident-verification.json

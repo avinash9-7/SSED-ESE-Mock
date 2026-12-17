@@ -1,0 +1,14 @@
+[
+  {
+    "job": "cadvisor",
+    "health": "up"
+  },
+  {
+    "job": "node",
+    "health": "up"
+  },
+  {
+    "job": "taskflow",
+    "health": "up"
+  }
+]

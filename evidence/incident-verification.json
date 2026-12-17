@@ -1,0 +1,63 @@
+{
+  "run_id": "ssed-verify-20261218-022253",
+  "timestamp": "2026-12-18T02:22:55+0530",
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "points_earned": 17,
+    "points_possible": 17
+  },
+  "tests": [
+    {
+      "id": "TC6.1",
+      "suite": "lab6",
+      "name": "Prometheus healthy & scraping >=2 UP targets",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 1044,
+      "message": "Prometheus healthy with 2 UP targets (jobs: cadvisor, node)"
+    },
+    {
+      "id": "TC6.2",
+      "suite": "lab6",
+      "name": "PromQL queries return active app/host telemetry vectors",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 225,
+      "message": "Verified live PromQL time-series vectors (1172 matching telemetry series)"
+    },
+    {
+      "id": "TC6.3",
+      "suite": "lab6",
+      "name": "Prometheus alert rules cover latency & downtime/error rates",
+      "status": "PASS",
+      "points": 4,
+      "max_points": 4,
+      "duration_ms": 225,
+      "message": "Verified 2 alerting rules covering both latency and downtime/errors"
+    },
+    {
+      "id": "TC6.4",
+      "suite": "lab6",
+      "name": "Grafana healthy with verified Prometheus datasource",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 225,
+      "message": "Grafana healthy and connected to Prometheus datasource (uid=prometheus)"
+    },
+    {
+      "id": "TC6.5",
+      "suite": "lab6",
+      "name": "Grafana custom dashboard has >=4 panels with live PromQL",
+      "status": "PASS",
+      "points": 4,
+      "max_points": 4,
+      "duration_ms": 1050,
+      "message": "Verified Grafana dashboard 'TaskFlow operations' (6 panels, 6 active PromQL expressions)"
+    }
+  ]
+}

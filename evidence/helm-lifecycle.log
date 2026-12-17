@@ -1,0 +1,24 @@
+NAME: ssed-release
+LAST DEPLOYED: Fri Dec 18 02:20:40 2026
+NAMESPACE: taskflow-submission-release
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+<title>TaskFlow 1.0.0</title>
+Release "ssed-release" has been upgraded. Happy Helming!
+NAME: ssed-release
+LAST DEPLOYED: Fri Dec 18 02:21:04 2026
+NAMESPACE: taskflow-submission-release
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+<title>TaskFlow 2.0.0</title>
+Simulated release defect: revert the visible version change.
+Rollback was a success! Happy Helming!
+<title>TaskFlow 1.0.0</title>
+REVISION	UPDATED                 	STATUS    	CHART            	APP VERSION	DESCRIPTION     
+1       	Fri Dec 18 02:20:40 2026	superseded	ssed-makeup-1.0.0	1.0.0      	Install complete
+2       	Fri Dec 18 02:21:04 2026	superseded	ssed-makeup-1.0.0	1.0.0      	Upgrade complete
+3       	Fri Dec 18 02:21:09 2026	deployed  	ssed-makeup-1.0.0	1.0.0      	Rollback to 1   
+release "ssed-release" uninstalled
+No resources found in taskflow-submission-release namespace.

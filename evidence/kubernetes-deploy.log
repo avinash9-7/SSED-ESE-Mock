@@ -1,0 +1,34 @@
+secret/taskflow-env created
+deployment.apps/ssed-backend created
+service/ssed-backend-svc created
+service/backend created
+deployment.apps/ssed-frontend created
+service/ssed-frontend-svc created
+persistentvolumeclaim/taskflow-data created
+deployment.apps/ssed-postgres created
+service/postgres created
+deployment.apps/ssed-redis created
+service/redis created
+configmap/taskflow-schema created
+Waiting for deployment "ssed-postgres" rollout to finish: 0 of 1 updated replicas are available...
+deployment "ssed-postgres" successfully rolled out
+Waiting for deployment "ssed-redis" rollout to finish: 0 of 1 updated replicas are available...
+deployment "ssed-redis" successfully rolled out
+Waiting for deployment "ssed-backend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "ssed-backend" successfully rolled out
+deployment "ssed-frontend" successfully rolled out
+NAME                                 READY   STATUS    RESTARTS   AGE
+pod/ssed-backend-749c448cd9-8pl6s    1/1     Running   0          22s
+pod/ssed-frontend-7b8c96467-5qqh9    1/1     Running   0          22s
+pod/ssed-frontend-7b8c96467-k8m7t    1/1     Running   0          22s
+pod/ssed-frontend-7b8c96467-x26lp    1/1     Running   0          22s
+pod/ssed-postgres-6b6c45d845-t4chv   1/1     Running   0          22s
+pod/ssed-redis-7df8b46b64-5jt45      1/1     Running   0          22s
+
+NAME                        TYPE           CLUSTER-IP      EXTERNAL-IP                                  PORT(S)        AGE
+service/backend             ExternalName   <none>          ssed-backend-svc.default.svc.cluster.local   <none>         22s
+service/kubernetes          ClusterIP      10.96.0.1       <none>                                       443/TCP        2m4s
+service/postgres            ClusterIP      10.96.167.120   <none>                                       5432/TCP       22s
+service/redis               ClusterIP      10.96.29.64     <none>                                       6379/TCP       22s
+service/ssed-backend-svc    ClusterIP      10.96.15.253    <none>                                       3000/TCP       22s
+service/ssed-frontend-svc   NodePort       10.96.113.94    <none>                                       80:30080/TCP   22s

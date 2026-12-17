@@ -1,0 +1,823 @@
+[0m[1mInitializing the backend...[0m
+[0m[1mInitializing provider plugins...[0m
+- Finding kreuzwerker/docker versions matching "3.6.2"...
+- Installing kreuzwerker/docker v3.6.2...
+- Installed kreuzwerker/docker v3.6.2 (self-signed, key ID [0m[1mBD080C4571C6104C[0m[0m)
+Partner and community providers are signed by their developers.
+If you'd like to know more about provider signing, you can read about it here:
+https://www.terraform.io/docs/cli/plugins/signing.html
+Terraform has created a lock file [1m.terraform.lock.hcl[0m to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.[0m
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+[0m[32m
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.[0m
+[0m[1mdata.docker_image.app["frontend"]: Reading...[0m[0m
+[0m[1mdata.docker_image.app["redis"]: Reading...[0m[0m
+[0m[1mdata.docker_image.app["backend"]: Reading...[0m[0m
+[0m[1mdata.docker_image.app["postgres"]: Reading...[0m[0m
+[0m[1mdata.docker_image.app["backend"]: Read complete after 1s [id=sha256:482f789a7463a264c159ea6b1a69dc8d25cd5a711cdb7993c47e126e189eca2d][0m
+[0m[1mdata.docker_image.app["frontend"]: Read complete after 1s [id=sha256:e7cc74c490eac00c30151d3d912bc1f10dc05eb75bcaa7a13d89bba4bf5ae96e][0m
+[0m[1mdata.docker_image.app["redis"]: Read complete after 1s [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe][0m
+[0m[1mdata.docker_image.app["postgres"]: Read complete after 1s [id=sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # docker_container.backend[0m will be created
+[0m  [32m+[0m[0m resource "docker_container" "backend" {
+      [32m+[0m[0m attach                                      = false
+      [32m+[0m[0m bridge                                      = (known after apply)
+      [32m+[0m[0m command                                     = (known after apply)
+      [32m+[0m[0m container_logs                              = (known after apply)
+      [32m+[0m[0m container_read_refresh_timeout_milliseconds = 15000
+      [32m+[0m[0m entrypoint                                  = (known after apply)
+      [32m+[0m[0m env                                         = (sensitive value)
+      [32m+[0m[0m exit_code                                   = (known after apply)
+      [32m+[0m[0m hostname                                    = (known after apply)
+      [32m+[0m[0m id                                          = (known after apply)
+      [32m+[0m[0m image                                       = "sha256:482f789a7463a264c159ea6b1a69dc8d25cd5a711cdb7993c47e126e189eca2d"
+      [32m+[0m[0m init                                        = (known after apply)
+      [32m+[0m[0m ipc_mode                                    = (known after apply)
+      [32m+[0m[0m log_driver                                  = (known after apply)
+      [32m+[0m[0m logs                                        = false
+      [32m+[0m[0m must_run                                    = true
+      [32m+[0m[0m name                                        = "taskflow-submission-tf-api"
+      [32m+[0m[0m network_data                                = (known after apply)
+      [32m+[0m[0m network_mode                                = "bridge"
+      [32m+[0m[0m read_only                                   = false
+      [32m+[0m[0m remove_volumes                              = true
+      [32m+[0m[0m restart                                     = "no"
+      [32m+[0m[0m rm                                          = false
+      [32m+[0m[0m runtime                                     = (known after apply)
+      [32m+[0m[0m security_opts                               = (known after apply)
+      [32m+[0m[0m shm_size                                    = (known after apply)
+      [32m+[0m[0m start                                       = true
+      [32m+[0m[0m stdin_open                                  = false
+      [32m+[0m[0m stop_signal                                 = (known after apply)
+      [32m+[0m[0m stop_timeout                                = (known after apply)
+      [32m+[0m[0m tty                                         = false
+      [32m+[0m[0m wait                                        = false
+      [32m+[0m[0m wait_timeout                                = 60
+
+      [32m+[0m[0m healthcheck (known after apply)
+
+      [32m+[0m[0m labels (known after apply)
+
+      [32m+[0m[0m networks_advanced {
+          [32m+[0m[0m aliases      = [
+              [32m+[0m[0m "backend",
+            ]
+          [32m+[0m[0m name         = "taskflow-submission-tf"
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+    }
+
+[1m  # docker_container.frontend[0m will be created
+[0m  [32m+[0m[0m resource "docker_container" "frontend" {
+      [32m+[0m[0m attach                                      = false
+      [32m+[0m[0m bridge                                      = (known after apply)
+      [32m+[0m[0m command                                     = (known after apply)
+      [32m+[0m[0m container_logs                              = (known after apply)
+      [32m+[0m[0m container_read_refresh_timeout_milliseconds = 15000
+      [32m+[0m[0m entrypoint                                  = (known after apply)
+      [32m+[0m[0m env                                         = (known after apply)
+      [32m+[0m[0m exit_code                                   = (known after apply)
+      [32m+[0m[0m hostname                                    = (known after apply)
+      [32m+[0m[0m id                                          = (known after apply)
+      [32m+[0m[0m image                                       = "sha256:e7cc74c490eac00c30151d3d912bc1f10dc05eb75bcaa7a13d89bba4bf5ae96e"
+      [32m+[0m[0m init                                        = (known after apply)
+      [32m+[0m[0m ipc_mode                                    = (known after apply)
+      [32m+[0m[0m log_driver                                  = (known after apply)
+      [32m+[0m[0m logs                                        = false
+      [32m+[0m[0m must_run                                    = true
+      [32m+[0m[0m name                                        = "taskflow-submission-tf-web"
+      [32m+[0m[0m network_data                                = (known after apply)
+      [32m+[0m[0m network_mode                                = "bridge"
+      [32m+[0m[0m read_only                                   = false
+      [32m+[0m[0m remove_volumes                              = true
+      [32m+[0m[0m restart                                     = "no"
+      [32m+[0m[0m rm                                          = false
+      [32m+[0m[0m runtime                                     = (known after apply)
+      [32m+[0m[0m security_opts                               = (known after apply)
+      [32m+[0m[0m shm_size                                    = (known after apply)
+      [32m+[0m[0m start                                       = true
+      [32m+[0m[0m stdin_open                                  = false
+      [32m+[0m[0m stop_signal                                 = (known after apply)
+      [32m+[0m[0m stop_timeout                                = (known after apply)
+      [32m+[0m[0m tty                                         = false
+      [32m+[0m[0m wait                                        = false
+      [32m+[0m[0m wait_timeout                                = 60
+
+      [32m+[0m[0m healthcheck (known after apply)
+
+      [32m+[0m[0m labels {
+          [32m+[0m[0m label = "revision"
+          [32m+[0m[0m value = "one"
+        }
+
+      [32m+[0m[0m networks_advanced {
+          [32m+[0m[0m aliases      = []
+          [32m+[0m[0m name         = "taskflow-submission-tf"
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [32m+[0m[0m ports {
+          [32m+[0m[0m external = 18082
+          [32m+[0m[0m internal = 80
+          [32m+[0m[0m ip       = "127.0.0.1"
+          [32m+[0m[0m protocol = "tcp"
+        }
+    }
+
+[1m  # docker_container.postgres[0m will be created
+[0m  [32m+[0m[0m resource "docker_container" "postgres" {
+      [32m+[0m[0m attach                                      = false
+      [32m+[0m[0m bridge                                      = (known after apply)
+      [32m+[0m[0m command                                     = (known after apply)
+      [32m+[0m[0m container_logs                              = (known after apply)
+      [32m+[0m[0m container_read_refresh_timeout_milliseconds = 15000
+      [32m+[0m[0m entrypoint                                  = (known after apply)
+      [32m+[0m[0m env                                         = (sensitive value)
+      [32m+[0m[0m exit_code                                   = (known after apply)
+      [32m+[0m[0m hostname                                    = (known after apply)
+      [32m+[0m[0m id                                          = (known after apply)
+      [32m+[0m[0m image                                       = "sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93"
+      [32m+[0m[0m init                                        = (known after apply)
+      [32m+[0m[0m ipc_mode                                    = (known after apply)
+      [32m+[0m[0m log_driver                                  = (known after apply)
+      [32m+[0m[0m logs                                        = false
+      [32m+[0m[0m must_run                                    = true
+      [32m+[0m[0m name                                        = "taskflow-submission-tf-db"
+      [32m+[0m[0m network_data                                = (known after apply)
+      [32m+[0m[0m network_mode                                = "bridge"
+      [32m+[0m[0m read_only                                   = false
+      [32m+[0m[0m remove_volumes                              = true
+      [32m+[0m[0m restart                                     = "no"
+      [32m+[0m[0m rm                                          = false
+      [32m+[0m[0m runtime                                     = (known after apply)
+      [32m+[0m[0m security_opts                               = (known after apply)
+      [32m+[0m[0m shm_size                                    = (known after apply)
+      [32m+[0m[0m start                                       = true
+      [32m+[0m[0m stdin_open                                  = false
+      [32m+[0m[0m stop_signal                                 = (known after apply)
+      [32m+[0m[0m stop_timeout                                = (known after apply)
+      [32m+[0m[0m tty                                         = false
+      [32m+[0m[0m wait                                        = false
+      [32m+[0m[0m wait_timeout                                = 60
+
+      [32m+[0m[0m healthcheck (known after apply)
+
+      [32m+[0m[0m labels (known after apply)
+
+      [32m+[0m[0m networks_advanced {
+          [32m+[0m[0m aliases      = [
+              [32m+[0m[0m "postgres",
+            ]
+          [32m+[0m[0m name         = "taskflow-submission-tf"
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [32m+[0m[0m volumes {
+          [32m+[0m[0m container_path = "/docker-entrypoint-initdb.d/init.sql"
+          [32m+[0m[0m host_path      = "/home/yug-ji/Avinash/TaskFlow-Lab-Submission/backend/db/init.sql"
+          [32m+[0m[0m read_only      = true
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+      [32m+[0m[0m volumes {
+          [32m+[0m[0m container_path = "/var/lib/postgresql/data"
+          [32m+[0m[0m volume_name    = "taskflow-submission-tf-data"
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+    }
+
+[1m  # docker_container.redis[0m will be created
+[0m  [32m+[0m[0m resource "docker_container" "redis" {
+      [32m+[0m[0m attach                                      = false
+      [32m+[0m[0m bridge                                      = (known after apply)
+      [32m+[0m[0m command                                     = (known after apply)
+      [32m+[0m[0m container_logs                              = (known after apply)
+      [32m+[0m[0m container_read_refresh_timeout_milliseconds = 15000
+      [32m+[0m[0m entrypoint                                  = (known after apply)
+      [32m+[0m[0m env                                         = (known after apply)
+      [32m+[0m[0m exit_code                                   = (known after apply)
+      [32m+[0m[0m hostname                                    = (known after apply)
+      [32m+[0m[0m id                                          = (known after apply)
+      [32m+[0m[0m image                                       = "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe"
+      [32m+[0m[0m init                                        = (known after apply)
+      [32m+[0m[0m ipc_mode                                    = (known after apply)
+      [32m+[0m[0m log_driver                                  = (known after apply)
+      [32m+[0m[0m logs                                        = false
+      [32m+[0m[0m must_run                                    = true
+      [32m+[0m[0m name                                        = "taskflow-submission-tf-redis"
+      [32m+[0m[0m network_data                                = (known after apply)
+      [32m+[0m[0m network_mode                                = "bridge"
+      [32m+[0m[0m read_only                                   = false
+      [32m+[0m[0m remove_volumes                              = true
+      [32m+[0m[0m restart                                     = "no"
+      [32m+[0m[0m rm                                          = false
+      [32m+[0m[0m runtime                                     = (known after apply)
+      [32m+[0m[0m security_opts                               = (known after apply)
+      [32m+[0m[0m shm_size                                    = (known after apply)
+      [32m+[0m[0m start                                       = true
+      [32m+[0m[0m stdin_open                                  = false
+      [32m+[0m[0m stop_signal                                 = (known after apply)
+      [32m+[0m[0m stop_timeout                                = (known after apply)
+      [32m+[0m[0m tty                                         = false
+      [32m+[0m[0m wait                                        = false
+      [32m+[0m[0m wait_timeout                                = 60
+
+      [32m+[0m[0m healthcheck (known after apply)
+
+      [32m+[0m[0m labels (known after apply)
+
+      [32m+[0m[0m networks_advanced {
+          [32m+[0m[0m aliases      = [
+              [32m+[0m[0m "redis",
+            ]
+          [32m+[0m[0m name         = "taskflow-submission-tf"
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+    }
+
+[1m  # docker_network.app[0m will be created
+[0m  [32m+[0m[0m resource "docker_network" "app" {
+      [32m+[0m[0m driver      = (known after apply)
+      [32m+[0m[0m id          = (known after apply)
+      [32m+[0m[0m internal    = (known after apply)
+      [32m+[0m[0m ipam_driver = "default"
+      [32m+[0m[0m name        = "taskflow-submission-tf"
+      [32m+[0m[0m options     = (known after apply)
+      [32m+[0m[0m scope       = (known after apply)
+
+      [32m+[0m[0m ipam_config (known after apply)
+    }
+
+[1m  # docker_volume.db[0m will be created
+[0m  [32m+[0m[0m resource "docker_volume" "db" {
+      [32m+[0m[0m driver     = (known after apply)
+      [32m+[0m[0m id         = (known after apply)
+      [32m+[0m[0m mountpoint = (known after apply)
+      [32m+[0m[0m name       = "taskflow-submission-tf-data"
+    }
+
+[1mPlan:[0m 6 to add, 0 to change, 0 to destroy.
+[0m
+Changes to Outputs:
+  [32m+[0m[0m app_url = "http://127.0.0.1:18082"
+[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Saved the plan to: initial.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "initial.tfplan"
+[0m[1mdocker_volume.db: Creating...[0m[0m
+[0m[1mdocker_network.app: Creating...[0m[0m
+[0m[1mdocker_volume.db: Creation complete after 0s [id=taskflow-submission-tf-data][0m
+[0m[1mdocker_network.app: Creation complete after 2s [id=bf4c8d1224672f90b13f74cd0a5caa3d768214ca7f3ff03cb390bd75b83dfd2b][0m
+[0m[1mdocker_container.redis: Creating...[0m[0m
+[0m[1mdocker_container.postgres: Creating...[0m[0m
+[0m[1mdocker_container.redis: Creation complete after 2s [id=1258195fbfeea49a6ac5f26079b92387056d798c1a356a855609602e296323a0][0m
+[0m[1mdocker_container.postgres: Creation complete after 2s [id=0f09f6dfcca43bd218c768294a58652c28dd435b3b2dc8040e9f271e5b5bc0a2][0m
+[0m[1mdocker_container.backend: Creating...[0m[0m
+[0m[1mdocker_container.backend: Creation complete after 1s [id=a01b769cbe4000ba160c14f6490201209166179ba7d78e2f8ec2637eb2f9c08d][0m
+[0m[1mdocker_container.frontend: Creating...[0m[0m
+[0m[1mdocker_container.frontend: Creation complete after 1s [id=d91317d8e0bc953dbf08f33d1ab6a0d8f79019e63a6ac41e41620b87587739bc][0m
+[0m[1m[32m
+Apply complete! Resources: 6 added, 0 changed, 0 destroyed.
+[0m[0m[1m[32m
+Outputs:
+
+[0mapp_url = "http://127.0.0.1:18082"
+app_url = "http://127.0.0.1:18082"
+data.docker_image.app["backend"]
+data.docker_image.app["frontend"]
+data.docker_image.app["postgres"]
+data.docker_image.app["redis"]
+docker_container.backend
+docker_container.frontend
+docker_container.postgres
+docker_container.redis
+docker_network.app
+docker_volume.db
+[0m[1mdocker_volume.db: Refreshing state... [id=taskflow-submission-tf-data][0m
+[0m[1mdata.docker_image.app["redis"]: Reading...[0m[0m
+[0m[1mdata.docker_image.app["backend"]: Reading...[0m[0m
+[0m[1mdata.docker_image.app["frontend"]: Reading...[0m[0m
+[0m[1mdata.docker_image.app["postgres"]: Reading...[0m[0m
+[0m[1mdocker_network.app: Refreshing state... [id=bf4c8d1224672f90b13f74cd0a5caa3d768214ca7f3ff03cb390bd75b83dfd2b][0m
+[0m[1mdata.docker_image.app["backend"]: Read complete after 1s [id=sha256:482f789a7463a264c159ea6b1a69dc8d25cd5a711cdb7993c47e126e189eca2d][0m
+[0m[1mdata.docker_image.app["frontend"]: Read complete after 1s [id=sha256:e7cc74c490eac00c30151d3d912bc1f10dc05eb75bcaa7a13d89bba4bf5ae96e][0m
+[0m[1mdata.docker_image.app["redis"]: Read complete after 1s [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe][0m
+[0m[1mdata.docker_image.app["postgres"]: Read complete after 1s [id=sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93][0m
+[0m[1mdocker_container.redis: Refreshing state... [id=1258195fbfeea49a6ac5f26079b92387056d798c1a356a855609602e296323a0][0m
+[0m[1mdocker_container.postgres: Refreshing state... [id=0f09f6dfcca43bd218c768294a58652c28dd435b3b2dc8040e9f271e5b5bc0a2][0m
+[0m[1mdocker_container.backend: Refreshing state... [id=a01b769cbe4000ba160c14f6490201209166179ba7d78e2f8ec2637eb2f9c08d][0m
+[0m[1mdocker_container.frontend: Refreshing state... [id=d91317d8e0bc953dbf08f33d1ab6a0d8f79019e63a6ac41e41620b87587739bc][0m
+
+[0m[1m[32mNo changes.[0m[1m Your infrastructure matches the configuration.[0m
+
+[0mTerraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+Unchanged plan exit code 0
+{"status":"ok","postgres":"ok","redis":"ok"}[0m[1mdata.docker_image.app["frontend"]: Reading...[0m[0m
+[0m[1mdata.docker_image.app["redis"]: Reading...[0m[0m
+[0m[1mdata.docker_image.app["backend"]: Reading...[0m[0m
+[0m[1mdata.docker_image.app["postgres"]: Reading...[0m[0m
+[0m[1mdocker_volume.db: Refreshing state... [id=taskflow-submission-tf-data][0m
+[0m[1mdocker_network.app: Refreshing state... [id=bf4c8d1224672f90b13f74cd0a5caa3d768214ca7f3ff03cb390bd75b83dfd2b][0m
+[0m[1mdata.docker_image.app["backend"]: Read complete after 0s [id=sha256:482f789a7463a264c159ea6b1a69dc8d25cd5a711cdb7993c47e126e189eca2d][0m
+[0m[1mdata.docker_image.app["frontend"]: Read complete after 0s [id=sha256:e7cc74c490eac00c30151d3d912bc1f10dc05eb75bcaa7a13d89bba4bf5ae96e][0m
+[0m[1mdata.docker_image.app["redis"]: Read complete after 0s [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe][0m
+[0m[1mdata.docker_image.app["postgres"]: Read complete after 0s [id=sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93][0m
+[0m[1mdocker_container.redis: Refreshing state... [id=1258195fbfeea49a6ac5f26079b92387056d798c1a356a855609602e296323a0][0m
+[0m[1mdocker_container.postgres: Refreshing state... [id=0f09f6dfcca43bd218c768294a58652c28dd435b3b2dc8040e9f271e5b5bc0a2][0m
+[0m[1mdocker_container.backend: Refreshing state... [id=a01b769cbe4000ba160c14f6490201209166179ba7d78e2f8ec2637eb2f9c08d][0m
+[0m[1mdocker_container.frontend: Refreshing state... [id=d91317d8e0bc953dbf08f33d1ab6a0d8f79019e63a6ac41e41620b87587739bc][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+[31m-[0m/[32m+[0m destroy and then create replacement[0m
+
+Terraform will perform the following actions:
+
+[1m  # docker_container.frontend[0m must be [1m[31mreplaced[0m
+[0m[31m-[0m/[32m+[0m[0m resource "docker_container" "frontend" {
+      [32m+[0m[0m bridge                                      = (known after apply)
+      [33m~[0m[0m command                                     = [
+          [31m-[0m[0m "nginx",
+          [31m-[0m[0m "-g",
+          [31m-[0m[0m "daemon off;",
+        ] -> (known after apply)
+      [32m+[0m[0m container_logs                              = (known after apply)
+      [31m-[0m[0m cpu_shares                                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m dns                                         = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns_opts                                    = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns_search                                  = [] [90m-> null[0m[0m
+      [33m~[0m[0m entrypoint                                  = [
+          [31m-[0m[0m "/docker-entrypoint.sh",
+        ] -> (known after apply)
+      [33m~[0m[0m env                                         = [] -> (known after apply)
+      [32m+[0m[0m exit_code                                   = (known after apply)
+      [31m-[0m[0m group_add                                   = [] [90m-> null[0m[0m
+      [33m~[0m[0m hostname                                    = "d91317d8e0bc" -> (known after apply)
+      [33m~[0m[0m id                                          = "d91317d8e0bc953dbf08f33d1ab6a0d8f79019e63a6ac41e41620b87587739bc" -> (known after apply)
+      [33m~[0m[0m init                                        = false -> (known after apply)
+      [33m~[0m[0m ipc_mode                                    = "private" -> (known after apply)
+      [33m~[0m[0m log_driver                                  = "json-file" -> (known after apply)
+      [31m-[0m[0m log_opts                                    = {} [90m-> null[0m[0m
+      [31m-[0m[0m max_retry_count                             = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory                                      = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory_swap                                 = 0 [90m-> null[0m[0m
+        name                                        = "taskflow-submission-tf-web"
+      [33m~[0m[0m network_data                                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m gateway                   = "172.21.0.1"
+              [31m-[0m[0m global_ipv6_prefix_length = 0
+              [31m-[0m[0m ip_address                = "172.21.0.5"
+              [31m-[0m[0m ip_prefix_length          = 16
+              [31m-[0m[0m mac_address               = "da:f1:32:26:56:cd"
+              [31m-[0m[0m network_name              = "taskflow-submission-tf"
+                [90m# (2 unchanged attributes hidden)[0m[0m
+            },
+        ] -> (known after apply)
+      [31m-[0m[0m privileged                                  = false [90m-> null[0m[0m
+      [31m-[0m[0m publish_all_ports                           = false [90m-> null[0m[0m
+      [33m~[0m[0m runtime                                     = "runc" -> (known after apply)
+      [33m~[0m[0m security_opts                               = [] -> (known after apply)
+      [33m~[0m[0m shm_size                                    = 64 -> (known after apply)
+      [33m~[0m[0m stop_signal                                 = "SIGQUIT" -> (known after apply)
+      [33m~[0m[0m stop_timeout                                = 0 -> (known after apply)
+      [31m-[0m[0m storage_opts                                = {} [90m-> null[0m[0m
+      [31m-[0m[0m sysctls                                     = {} [90m-> null[0m[0m
+      [31m-[0m[0m tmpfs                                       = {} [90m-> null[0m[0m
+      [31m-[0m[0m working_dir                                 = "/" [90m-> null[0m[0m
+        [90m# (20 unchanged attributes hidden)[0m[0m
+
+      [33m~[0m[0m healthcheck (known after apply)
+
+      [31m-[0m[0m labels { [31m# forces replacement[0m[0m
+          [31m-[0m[0m label = "revision" [90m-> null[0m[0m
+          [31m-[0m[0m value = "one" [90m-> null[0m[0m
+        }
+      [32m+[0m[0m labels { [31m# forces replacement[0m[0m
+          [32m+[0m[0m label = "revision"
+          [32m+[0m[0m value = "two"
+        }
+
+        [90m# (2 unchanged blocks hidden)[0m[0m
+    }
+
+[1mPlan:[0m 1 to add, 0 to change, 1 to destroy.
+[0m[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Saved the plan to: revision.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "revision.tfplan"
+[0m[1mdocker_container.frontend: Destroying... [id=d91317d8e0bc953dbf08f33d1ab6a0d8f79019e63a6ac41e41620b87587739bc][0m[0m
+[0m[1mdocker_container.frontend: Destruction complete after 1s[0m
+[0m[1mdocker_container.frontend: Creating...[0m[0m
+[0m[1mdocker_container.frontend: Creation complete after 1s [id=494e5857b1248abed86fc90723884e306f9c4ee84b3bc891f5576f55c038be1a][0m
+[0m[1m[32m
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+[0m[0m[1m[32m
+Outputs:
+
+[0mapp_url = "http://127.0.0.1:18082"
+docker_volume.db: Refreshing state... [id=taskflow-submission-tf-data]
+data.docker_image.app["frontend"]: Reading...
+data.docker_image.app["backend"]: Reading...
+data.docker_image.app["redis"]: Reading...
+data.docker_image.app["postgres"]: Reading...
+docker_network.app: Refreshing state... [id=bf4c8d1224672f90b13f74cd0a5caa3d768214ca7f3ff03cb390bd75b83dfd2b]
+data.docker_image.app["backend"]: Read complete after 0s [id=sha256:482f789a7463a264c159ea6b1a69dc8d25cd5a711cdb7993c47e126e189eca2d]
+data.docker_image.app["frontend"]: Read complete after 0s [id=sha256:e7cc74c490eac00c30151d3d912bc1f10dc05eb75bcaa7a13d89bba4bf5ae96e]
+data.docker_image.app["redis"]: Read complete after 0s [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe]
+data.docker_image.app["postgres"]: Read complete after 0s [id=sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93]
+docker_container.redis: Refreshing state... [id=1258195fbfeea49a6ac5f26079b92387056d798c1a356a855609602e296323a0]
+docker_container.postgres: Refreshing state... [id=0f09f6dfcca43bd218c768294a58652c28dd435b3b2dc8040e9f271e5b5bc0a2]
+docker_container.backend: Refreshing state... [id=a01b769cbe4000ba160c14f6490201209166179ba7d78e2f8ec2637eb2f9c08d]
+docker_container.frontend: Refreshing state... [id=494e5857b1248abed86fc90723884e306f9c4ee84b3bc891f5576f55c038be1a]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # docker_container.backend will be destroyed
+  - resource "docker_container" "backend" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "node",
+          - "src/server.js",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [
+          - "docker-entrypoint.sh",
+        ] -> null
+      - env                                         = (sensitive value) -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "a01b769cbe40" -> null
+      - id                                          = "a01b769cbe4000ba160c14f6490201209166179ba7d78e2f8ec2637eb2f9c08d" -> null
+      - image                                       = "sha256:482f789a7463a264c159ea6b1a69dc8d25cd5a711cdb7993c47e126e189eca2d" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "json-file" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_swap                                 = 0 -> null
+      - must_run                                    = true -> null
+      - name                                        = "taskflow-submission-tf-api" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.21.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.21.0.4"
+              - ip_prefix_length          = 16
+              - mac_address               = "0a:1a:2a:0f:cc:6b"
+              - network_name              = "taskflow-submission-tf"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "no" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - user                                        = "node" -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/app" -> null
+        # (6 unchanged attributes hidden)
+
+      - networks_advanced {
+          - aliases      = [
+              - "backend",
+            ] -> null
+          - name         = "taskflow-submission-tf" -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.frontend will be destroyed
+  - resource "docker_container" "frontend" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "nginx",
+          - "-g",
+          - "daemon off;",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [
+          - "/docker-entrypoint.sh",
+        ] -> null
+      - env                                         = [] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "494e5857b124" -> null
+      - id                                          = "494e5857b1248abed86fc90723884e306f9c4ee84b3bc891f5576f55c038be1a" -> null
+      - image                                       = "sha256:e7cc74c490eac00c30151d3d912bc1f10dc05eb75bcaa7a13d89bba4bf5ae96e" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "json-file" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_swap                                 = 0 -> null
+      - must_run                                    = true -> null
+      - name                                        = "taskflow-submission-tf-web" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.21.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.21.0.5"
+              - ip_prefix_length          = 16
+              - mac_address               = "a2:40:40:4e:bd:55"
+              - network_name              = "taskflow-submission-tf"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "no" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_signal                                 = "SIGQUIT" -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/" -> null
+        # (6 unchanged attributes hidden)
+
+      - labels {
+          - label = "revision" -> null
+          - value = "two" -> null
+        }
+
+      - networks_advanced {
+          - aliases      = [] -> null
+          - name         = "taskflow-submission-tf" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - ports {
+          - external = 18082 -> null
+          - internal = 80 -> null
+          - ip       = "127.0.0.1" -> null
+          - protocol = "tcp" -> null
+        }
+    }
+
+  # docker_container.postgres will be destroyed
+  - resource "docker_container" "postgres" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "postgres",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [
+          - "docker-entrypoint.sh",
+        ] -> null
+      - env                                         = (sensitive value) -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "0f09f6dfcca4" -> null
+      - id                                          = "0f09f6dfcca43bd218c768294a58652c28dd435b3b2dc8040e9f271e5b5bc0a2" -> null
+      - image                                       = "sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "json-file" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_swap                                 = 0 -> null
+      - must_run                                    = true -> null
+      - name                                        = "taskflow-submission-tf-db" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.21.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.21.0.3"
+              - ip_prefix_length          = 16
+              - mac_address               = "32:d4:f7:04:d5:67"
+              - network_name              = "taskflow-submission-tf"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "no" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_signal                                 = "SIGINT" -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/" -> null
+        # (6 unchanged attributes hidden)
+
+      - networks_advanced {
+          - aliases      = [
+              - "postgres",
+            ] -> null
+          - name         = "taskflow-submission-tf" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - volumes {
+          - container_path = "/docker-entrypoint-initdb.d/init.sql" -> null
+          - host_path      = "/home/yug-ji/Avinash/TaskFlow-Lab-Submission/backend/db/init.sql" -> null
+          - read_only      = true -> null
+            # (2 unchanged attributes hidden)
+        }
+      - volumes {
+          - container_path = "/var/lib/postgresql/data" -> null
+          - read_only      = false -> null
+          - volume_name    = "taskflow-submission-tf-data" -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.redis will be destroyed
+  - resource "docker_container" "redis" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "redis-server",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [
+          - "docker-entrypoint.sh",
+        ] -> null
+      - env                                         = [] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "1258195fbfee" -> null
+      - id                                          = "1258195fbfeea49a6ac5f26079b92387056d798c1a356a855609602e296323a0" -> null
+      - image                                       = "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "json-file" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_swap                                 = 0 -> null
+      - must_run                                    = true -> null
+      - name                                        = "taskflow-submission-tf-redis" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.21.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.21.0.2"
+              - ip_prefix_length          = 16
+              - mac_address               = "56:34:2c:44:de:0c"
+              - network_name              = "taskflow-submission-tf"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "no" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/data" -> null
+        # (7 unchanged attributes hidden)
+
+      - networks_advanced {
+          - aliases      = [
+              - "redis",
+            ] -> null
+          - name         = "taskflow-submission-tf" -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # docker_network.app will be destroyed
+  - resource "docker_network" "app" {
+      - attachable   = false -> null
+      - driver       = "bridge" -> null
+      - id           = "bf4c8d1224672f90b13f74cd0a5caa3d768214ca7f3ff03cb390bd75b83dfd2b" -> null
+      - ingress      = false -> null
+      - internal     = false -> null
+      - ipam_driver  = "default" -> null
+      - ipam_options = {} -> null
+      - ipv6         = false -> null
+      - name         = "taskflow-submission-tf" -> null
+      - options      = {} -> null
+      - scope        = "local" -> null
+
+      - ipam_config {
+          - aux_address = {} -> null
+          - gateway     = "172.21.0.1" -> null
+          - subnet      = "172.21.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # docker_volume.db will be destroyed
+  - resource "docker_volume" "db" {
+      - driver      = "local" -> null
+      - driver_opts = {} -> null
+      - id          = "taskflow-submission-tf-data" -> null
+      - mountpoint  = "/var/lib/docker/volumes/taskflow-submission-tf-data/_data" -> null
+      - name        = "taskflow-submission-tf-data" -> null
+    }
+
+Plan: 0 to add, 0 to change, 6 to destroy.
+
+Changes to Outputs:
+  - app_url = "http://127.0.0.1:18082" -> null
+docker_container.frontend: Destroying... [id=494e5857b1248abed86fc90723884e306f9c4ee84b3bc891f5576f55c038be1a]
+docker_container.frontend: Destruction complete after 0s
+docker_container.backend: Destroying... [id=a01b769cbe4000ba160c14f6490201209166179ba7d78e2f8ec2637eb2f9c08d]
+docker_container.backend: Destruction complete after 0s
+docker_container.redis: Destroying... [id=1258195fbfeea49a6ac5f26079b92387056d798c1a356a855609602e296323a0]
+docker_container.postgres: Destroying... [id=0f09f6dfcca43bd218c768294a58652c28dd435b3b2dc8040e9f271e5b5bc0a2]
+docker_container.redis: Destruction complete after 0s
+docker_container.postgres: Destruction complete after 0s
+docker_volume.db: Destroying... [id=taskflow-submission-tf-data]
+docker_network.app: Destroying... [id=bf4c8d1224672f90b13f74cd0a5caa3d768214ca7f3ff03cb390bd75b83dfd2b]
+docker_volume.db: Destruction complete after 2s
+docker_network.app: Destruction complete after 2s
+
+Destroy complete! Resources: 6 destroyed.

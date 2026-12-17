@@ -1,0 +1,20 @@
+[INFO]  Starting TaskFlow (SSED-ESE-Mock) Verification Framework v2.3.0-localhost (run=ssed-verify-20261218-022434)
+[INFO]  Suites=lab3 | Destructive=false | Strict=true | Timeout=90s
+
+======================================================================
+  SUITE 3: Lab 3 — Terraform Declarative IaC Provisioning
+======================================================================
+  [PASS] TC3.1  ( 2/ 2 pts |   228ms) Terraform files present & pass strict HCL formatting check
+  [PASS] TC3.2  ( 2/ 2 pts |   238ms) Zero hardcoded secrets/keys & state excluded via .gitignore
+  [PASS] TC3.3  ( 3/ 3 pts |   849ms) Terraform init & validate pass with 0 errors
+  [PASS] TC3.4  ( 3/ 3 pts |   416ms) HCL defines provider, compute/container, network, tags & out
+  [SKIP] TC3.5  ( 0/ 3 pts |  -230ms) Idempotency check: terraform plan returns exit code 0 -> SKIPPED: TF_EXPECT_DESTROYED=true; skipping live drift check
+  [PASS] TC3.6  ( 2/ 2 pts |   227ms) State tracks live resources (or verified clean destroy log)
+
+======================================================================
+  FINAL VERIFICATION SCORECARD (ssed-verify-20261218-022434)
+======================================================================
+  Passed : 5   |   Failed : 0   |   Skipped : 1
+  Score  : 12 / 15 points (80%)
+======================================================================
+[INFO]  JSON report written to: evidence/teardown-verification.json

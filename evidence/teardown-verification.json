@@ -1,0 +1,73 @@
+{
+  "run_id": "ssed-verify-20261218-022434",
+  "timestamp": "2026-12-18T02:24:36+0530",
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 1,
+    "points_earned": 12,
+    "points_possible": 15
+  },
+  "tests": [
+    {
+      "id": "TC3.1",
+      "suite": "lab3",
+      "name": "Terraform files present & pass strict HCL formatting check",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 228,
+      "message": "Found 1 .tf files; HCL formatting valid"
+    },
+    {
+      "id": "TC3.2",
+      "suite": "lab3",
+      "name": "Zero hardcoded secrets/keys & state excluded via .gitignore",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 238,
+      "message": "Zero hardcoded secrets detected in Terraform configs"
+    },
+    {
+      "id": "TC3.3",
+      "suite": "lab3",
+      "name": "Terraform init & validate pass with 0 errors",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 849,
+      "message": "terraform validate passed (0 errors)"
+    },
+    {
+      "id": "TC3.4",
+      "suite": "lab3",
+      "name": "HCL defines provider, compute/container, network, tags & out",
+      "status": "PASS",
+      "points": 3,
+      "max_points": 3,
+      "duration_ms": 416,
+      "message": "HCL covers provider, compute/container, network/firewall, tags/labels, and output"
+    },
+    {
+      "id": "TC3.5",
+      "suite": "lab3",
+      "name": "Idempotency check: terraform plan returns exit code 0",
+      "status": "SKIP",
+      "points": 0,
+      "max_points": 3,
+      "duration_ms": -230,
+      "message": "SKIPPED: TF_EXPECT_DESTROYED=true; skipping live drift check"
+    },
+    {
+      "id": "TC3.6",
+      "suite": "lab3",
+      "name": "State tracks live resources (or verified clean destroy log)",
+      "status": "PASS",
+      "points": 2,
+      "max_points": 2,
+      "duration_ms": 227,
+      "message": "Verified clean teardown (0 state resources + destroy log confirmed)"
+    }
+  ]
+}
